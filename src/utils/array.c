@@ -1,7 +1,7 @@
 /** One helper for arrays */
 
-#ifndef UTILS_ARRAY_C
-#define UTILS_ARRAY_C
+#ifndef ARRAY_C
+#define ARRAY_C
 
 #include <stddef.h>
 #include <string.h>

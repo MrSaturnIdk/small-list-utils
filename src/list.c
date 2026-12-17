@@ -1,15 +1,9 @@
 /** Small helper for handling the list (source) */
 
-#ifdef _WIN32
-#	define strtok_r strtok_s
-#	define strdup _strdup
-#else
-#	define _POSIX_C_SOURCE 200809L
-#endif
-
 #include "slu/list.h"
 
 #include "array.c"
+#include "string.c"
 
 #include <stddef.h>
 #include <stdio.h>
@@ -103,12 +97,12 @@ enum SluErrors slu_read(struct SluList* *out, FILE* file, const char* delim) {
 
 	/* Get array size */
 	i = 0;
-	itemsCopy = strdup(items);
+	itemsCopy = pstrdup(items);
 	if (!itemsCopy) {
 		err = SLU_ERROR_ALLOC; /* You can't tell me this isn't allocation */
 		goto cleanup;
 	}
-	for (item = strtok_r(itemsCopy, delim, &saveptr); item; item = strtok_r(NULL, delim, &saveptr)) {
+	for (item = ptstrtok(itemsCopy, delim, &saveptr); item; item = ptstrtok(NULL, delim, &saveptr)) {
 		++i;
 	}
 	free(itemsCopy);
@@ -127,7 +121,7 @@ enum SluErrors slu_read(struct SluList* *out, FILE* file, const char* delim) {
 	}
 
 	i = 0;
-	for (item = strtok_r(items, delim, &saveptr); item; item = strtok_r(NULL, delim, &saveptr)) {
+	for (item = ptstrtok(items, delim, &saveptr); item; item = ptstrtok(NULL, delim, &saveptr)) {
 		arrayList[i++] = item;
 	}
 	list->list = arrayList;
