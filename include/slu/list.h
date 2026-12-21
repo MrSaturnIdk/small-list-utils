@@ -36,15 +36,15 @@ enum SluErrors {
 	SLU_ERROR_META = -2, /**< Failed to get file metadata, like length */
 	SLU_ERROR_ALLOC = -3 /**< Failed to allocate memory */
 };
-/**
- * @brief The list type
- * @note Anything prefixed with \c raw_ is not meant for public use
- */
+/** @brief The list type */
 struct SluList {
 	char** list; /**< The list (allocated), note every single value is a valid string and some are literals */
-	char* raw_file_content; /**< An allocated string which the entire file is loaded into */
 	size_t len; /**< The list length */
-	size_t raw_space; /**< The amount of space the list actually takes up */
+	/** Stuff not for public use */
+	struct {
+		 char* file_content; /**< An allocated string which the entire file is loaded into */
+		 size_t space; /**< The amount of space the list actually takes up */
+	} raw;
 };
 
 /**

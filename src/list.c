@@ -126,8 +126,8 @@ enum SluErrors slu_read(struct SluList* *out, FILE* file, const char* delim) {
 	}
 	list->list = arrayList;
 	list->len = i;
-	list->raw_space = i;
-	list->raw_file_content = items;
+	list->raw.space = i;
+	list->raw.file_content = items;
 	*out = list;
 	return SLU_OK;
 
@@ -144,7 +144,7 @@ void slu_close(struct SluList* list) {
 		return;
 	}
 	free(list->list);
-	free(list->raw_file_content);
+	free(list->raw.file_content);
 	free(list);
 }
 
@@ -156,13 +156,13 @@ int slu_has(const struct SluList* list, const char* target) {
 }
 enum SluErrors slu_add(struct SluList* list, const char* item) {
 	char** tempList = NULL;
-	if (list->len + 1 > list->raw_space) {
+	if (list->len + 1 > list->raw.space) {
 		tempList = realloc(list->list, (size_t)(list->len + 1) * sizeof(char*));
 		if (!tempList) {
 			return SLU_ERROR_ALLOC;
 		}
 		list->list = tempList;
-		++list->raw_space;
+		++list->raw.space;
 	}
 	list->list[list->len] = (char*)item;
 	++list->len;
