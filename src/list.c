@@ -12,16 +12,15 @@
 
 
 enum SluErrors slu_write(const struct SluList* list, FILE* file, const char* delim) {
-	char* catList = NULL;
-	size_t catListSize = 0;
-	size_t i = 0;
+	char* catList;
+	size_t catListSize, i;
 
 	for (i = 0; i < list->len; ++i) {
 		catListSize += strlen(list->list[i]);
 		catListSize += strlen(delim);
 	}
 	catListSize += 1;
-	catList = calloc(catListSize, sizeof(char));
+	catList = malloc(catListSize);
 	if (!catList) {
 		return SLU_ERROR_ALLOC;
 	}
@@ -39,20 +38,13 @@ enum SluErrors slu_write(const struct SluList* list, FILE* file, const char* del
 	return SLU_OK;
 }
 enum SluErrors slu_read(struct SluList* *out, FILE* file, const char* delim) {
-	struct SluList* list = NULL;
-	char* item = NULL;
-	char* items = NULL;
-	char* itemsCopy = NULL;
-	char *saveptr = NULL;
-	char** arrayList = NULL;
-	size_t fileLength = 0;
-	size_t i = 0;
-	size_t itemAmount = 0;
-	long startPos = 0L;
-	long endPos = 0L;
-	enum SluErrors err = SLU_OK;
+	struct SluList* list;
+	char* item, * items, * itemsCopy, *saveptr, ** arrayList;
+	size_t fileLength, i, itemAmount;
+	long startPos, endPos;
+	enum SluErrors err;
 
-	list = calloc(1, sizeof(struct SluList));
+	list = malloc(sizeof(struct SluList));
 	if (!list) {
 		err = SLU_ERROR_ALLOC;
 		goto cleanup;
@@ -84,7 +76,7 @@ enum SluErrors slu_read(struct SluList* *out, FILE* file, const char* delim) {
 	fileLength = (size_t)(endPos - startPos);
 
 	/* Read */
-	items = calloc(fileLength + 1, sizeof(char));
+	items = malloc(fileLength + 1);
 	if (!items) {
 		err = SLU_ERROR_ALLOC;
 		goto cleanup;
@@ -110,7 +102,7 @@ enum SluErrors slu_read(struct SluList* *out, FILE* file, const char* delim) {
 	itemAmount = i;
 
 	/* Turn into array */
-	arrayList = calloc(itemAmount, sizeof(char*));
+	arrayList = malloc(itemAmount * sizeof(char*));
 	if (!arrayList) {
 		err = SLU_ERROR_ALLOC;
 		goto cleanup;
@@ -155,8 +147,9 @@ int slu_has(const struct SluList* list, const char* target) {
 	return 0; /* Not found */
 }
 enum SluErrors slu_add(struct SluList* list, const char* item) {
-	char** tempList = NULL;
 	if (list->len + 1 > list->raw.space) {
+		char** tempList;
+
 		tempList = realloc(list->list, (size_t)(list->len + 1) * sizeof(char*));
 		if (!tempList) {
 			return SLU_ERROR_ALLOC;
@@ -169,8 +162,7 @@ enum SluErrors slu_add(struct SluList* list, const char* item) {
 	return SLU_OK;
 }
 void slu_remove(struct SluList* list, const char* item) {
-	size_t found = 0;
-	size_t i = 0;
+	size_t found, i;
 
 	found = (size_t)findIndexOfString((const char**)list->list, list->len, item);
 	for (i = found; i < list->len; ++i) {

@@ -8,9 +8,9 @@
 #include <string.h>
 
 static char* pstrdup(const char* str) {
-	char* dup = NULL;
+	char* dup;
 
-	dup = calloc(strlen(str) + 1, sizeof(char));
+	dup = malloc(strlen(str) + 1);
 	if (!dup) {
 		return NULL;
 	}
@@ -18,9 +18,8 @@ static char* pstrdup(const char* str) {
 	return dup;
 }
 static char* ptstrtok(char* str, const char* delim, char **saveptr) {
-	char* token = NULL;
-	size_t i = 0;
-	size_t len = 0;
+	char* token;
+	size_t i, len;
 
 	if (!str) {
 		if (!*saveptr) {
