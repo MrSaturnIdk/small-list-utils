@@ -15,6 +15,7 @@ enum SluErrors slu_write(const struct SluList* list, FILE* file, const char* del
 	char* catList;
 	size_t catListSize, i;
 
+	catListSize = 0;
 	for (i = 0; i < list->len; ++i) {
 		catListSize += strlen(list->list[i]);
 		catListSize += strlen(delim);
@@ -44,6 +45,9 @@ enum SluErrors slu_read(struct SluList* *out, FILE* file, const char* delim) {
 	long startPos, endPos;
 	enum SluErrors err;
 
+	items = NULL;
+	itemsCopy = NULL;
+	arrayList = NULL;
 	list = malloc(sizeof(struct SluList));
 	if (!list) {
 		err = SLU_ERROR_ALLOC;
